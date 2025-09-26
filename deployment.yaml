@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blue-nodejs
+  labels:
+    app: blue-nodejs
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: blue-nodejs
+  template:
+    metadata:
+      labels:
+        app: blue-nodejs
+    spec:
+      containers:
+      - name: blue-nodejs
+        image: blue03c.azurecr.io/blue-nodejs:v1
+        ports:
+        - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 20
+
